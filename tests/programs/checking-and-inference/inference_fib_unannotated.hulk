@@ -1,0 +1,16 @@
+/*
+ * Inferencia: Fibonacci con parametros sin anotacion
+ *
+ * Todos los parametros ('n') se infieren como Number porque
+ * se usan en: comparacion (==, |), resta (-), suma (+).
+ *
+ * Documentacion (Type Inference - Examples of ad-hoc Type Inference):
+ *   "En la siguiente funcion, el tipo del argumento n deberia
+ *    inferirse como Number porque es el unico tipo posible donde
+ *    los operadores aritmeticos (es decir, +) estan definidos."
+ *   (docs/hulk.md, seccion "Type Inference")
+ */
+
+function fib(n) => if (n == 0 | n == 1) 1 else fib(n-1) + fib(n-2);
+
+print(fib(10));

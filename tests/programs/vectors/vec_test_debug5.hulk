@@ -1,0 +1,4 @@
+let v = [42] in {
+  v.append(43);
+  print(v.size());
+}

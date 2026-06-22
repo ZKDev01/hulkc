@@ -1,0 +1,11 @@
+let v:Number[] = [] in {
+  print(v.size());
+  v.append(10);
+  v.append(20);
+  v.append(30);
+  print("Vector v");
+  for (i in v) print(i);
+  print("Size" @@ v.size());
+  print("Other vector");
+  for (x in [1, 2, 3]) print(x);
+}

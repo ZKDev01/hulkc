@@ -1,0 +1,2 @@
+let v = [x * 2 | x in range(0, 5)] in for (x in v) print(x);
+let v = [if (rand() > 0.5) "a" else "b" | x in range(0, 5) ] in for (x in v) print(x);

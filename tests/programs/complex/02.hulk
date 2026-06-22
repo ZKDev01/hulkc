@@ -1,0 +1,20 @@
+type Animal {
+  name = "";
+  sound() => "???";
+}
+
+type Dog inherits Animal {
+  name = "Dog";
+  sound() => "Woof! " @ base.sound();
+}
+
+type Cat inherits Animal {
+  name = "Cat";
+  sound() => "Miau! " @ base.sound();
+}
+
+let a:Animal = new Dog() in print(a.sound()); // "Woof! ???"
+let a:Animal = new Cat() in print(a.sound()); // "Miau! ???"
+
+// Pero el siguiente código debe dar error semántico
+// let a:Dog = new Cat() in print(a.sound()); // "Miau! ???"

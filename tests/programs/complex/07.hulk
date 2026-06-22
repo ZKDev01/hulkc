@@ -1,0 +1,16 @@
+let w = new Wrapper(10) in {
+  let y = 5 in 
+    while (y > 0) {
+      w.set(w.get() + y);
+      y := y - 1;
+    };
+  print(w.get());   // 10 + 5 + 4 + 3 + 2 + 1 = 25 
+}
+
+type Wrapper(val) {
+  get() => self.val;
+  set(newVal) => self.val := newVal;
+
+  val = val; 
+}
+

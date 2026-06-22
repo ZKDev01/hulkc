@@ -1,0 +1,13 @@
+function square(a) => a * a;
+function add_number(a, b) => a + b;
+
+function fib(n) => if (n == 1 | n == 0) n else fib(n - 1) + fib(n - 2); 
+function fac(n) => if (n == 0 | n == 1) 1 else fac(n - 1) * n; 
+
+function main() {
+  print(add_number(square(1), square(2)));
+  print(square(5));
+  print(fib(6));
+  print(fac(5));
+}
+main();

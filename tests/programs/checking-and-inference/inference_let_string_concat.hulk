@@ -1,0 +1,8 @@
+/*
+ * Inferencia: variable let con string -> String
+ *
+ * 's' se inicializa con '"hello"' (literal String). Se infiere
+ * que 's' es String, permitiendo la concatenacion con @.
+ */
+
+let s = "hello" in print(s @ " world");

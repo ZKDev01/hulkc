@@ -1,0 +1,10 @@
+type Point(x, y) {
+  x = x;
+  y = y;
+
+  getX() => self.x;
+  getY() => self.y;
+  distance() => sqrt(self.x^2 + self.y^2);
+}
+
+let p = new Point(3, 4) in print(p.distance()); // 5.0

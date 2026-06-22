@@ -1,0 +1,5 @@
+let v = [42, "answer"] in {
+  print(v.size());
+  v.append(true);
+  print(v.size());
+}

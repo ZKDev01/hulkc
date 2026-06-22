@@ -1,0 +1,17 @@
+/*
+ * Inferencia: parametro usado en operacion aritmetica -> Number
+ *
+ * El parametro 'x' no tiene anotacion de tipo. Al usarse en
+ * 'x * 2', el TypeInference infiere que 'x' debe ser Number,
+ * porque '*' solo acepta operandos Number.
+ *
+ * Documentacion (Type Inference - Examples of ad-hoc Type Inference):
+ *   "En la siguiente funcion, el tipo del argumento n deberia
+ *    inferirse como Number porque es el unico tipo posible donde
+ *    los operadores aritmeticos (es decir, +) estan definidos."
+ *   (docs/hulk.md, seccion "Type Inference")
+ */
+
+function double(x) => x * 2;
+
+print(double(5));

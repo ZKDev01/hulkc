@@ -1,0 +1,12 @@
+/*
+ * Type Checking: Operadores '==' y '!=' con tipos primitivos (OK)
+ *
+ * Se verifica que se permita la comparación de tipos primitivos
+ * (Number, String, Boolean) con '==' y '!=' siempre que sean del
+ * mismo tipo.
+ */
+
+print(42 == 42);      // OK: Number
+print("hi" == "hi");  // OK: String
+print(true == false); // OK: Boolean
+print(42 != 43);      // OK: Number

@@ -1,0 +1,17 @@
+type Node(value, left, right) {
+  sum() => value + (if (left != null) left.sum() else 0) + (if (right != null) right.sum() else 0);
+}
+
+function buildTree(depth: Number, base: Number): Node {
+  if (depth == 0) new Node(base, null, null)
+  else {
+    let left = buildTree(depth-1, base*2), right = buildTree(depth-1, base*2+1) in {
+      new Node(base, left, right);
+    }
+  }
+}
+
+let tree = buildTree(3, 1) in {
+  print(tree.sum()); 
+}
+

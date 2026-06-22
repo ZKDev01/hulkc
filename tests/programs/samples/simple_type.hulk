@@ -1,0 +1,7 @@
+type Point(x, y) {
+  x = x;
+  y = y;
+  getX() => self.x;
+  getY() => self.y;
+}
+let pt = new Point(3, 4) in print(pt.getX() + pt.getY());

@@ -1,0 +1,10 @@
+/*
+ * Inferencia: parametro en condicion de if -> Number
+ *
+ * 'x' se usa en 'x > 0' (comparacion). El operador '>'
+ * requiere Number. Se infiere Number para 'x'.
+ */
+
+function f(x) => if (x > 0) 1 else 0;
+
+print(f(5));

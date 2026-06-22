@@ -1,0 +1,17 @@
+function sumAttributes(obj: Object, times: Number): Number {
+  let total = 0, i = 0 in
+    while (i < times) {
+      // Asumiendo que obj tiene método getValue(): Number
+      i := i + 1;
+      total := total + (obj as HasValue).getValue();
+    }
+}
+
+type HasValue {
+  getValue() => 0;
+}
+type MyValue inherits HasValue {
+  getValue() => 100;
+}
+
+let v = new MyValue() in print(sumAttributes(v, 5)); // 500

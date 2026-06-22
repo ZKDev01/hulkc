@@ -1,0 +1,19 @@
+type Shape {
+  area() => 0;
+}
+type Circle(radius) inherits Shape {
+  radius = radius;
+
+  area() => PI * radius^2;
+}
+type Square(side) inherits Shape {
+  side = side;
+
+  area() => side * side;
+}
+
+function print_area(s: Shape) => print(s.area());
+let s = new Circle(5) in print_area(s);
+let s = new Square(3) in print_area(s);
+print_area(new Circle(5));
+print_area(new Square(3));

@@ -1,0 +1,40 @@
+/*
+ * SOLUCION 2: Downcasting con 'as'
+ *
+ * Se usa '(pt as PolarPoint)' para hacer downcasting al tipo
+ * dinamico antes de llamar a rho(). El tipo estatico de la
+ * expresion pasa a ser PolarPoint, donde rho() existe.
+ *
+ * Documentacion (Downcasting):
+ *   "Puedes usar el operador as para hacer un Downcasting de una
+ *    expresion a un tipo estatico dado. El resultado es un error
+ *    en tiempo de ejecucion si la expresion no es del tipo dinamico
+ *    adecuado." (docs/hulk.md, seccion "Downcasting")
+ *
+ * NOTA: En un programa real conviene usar 'is' antes de 'as'.
+ */
+
+type PolarPoint inherits Point {
+  rho() => sqrt(self.getX() ^ 2 + self.getY() ^ 2);
+}
+
+type Point(x, y) {
+    x:Number = x;
+    y:Number = y;
+
+    getX() => self.x;
+    getY() => self.y;
+
+    setX(x) => self.x := x;
+    setY(y) => self.y := y;
+}
+
+function main() => let pt:Point = new PolarPoint(3,4), pt2:Point = new Point(1,2) in
+    {
+        print("rho: " @ (pt as PolarPoint).rho());
+        print("x: " @ pt2.getX());
+        pt2.setX(4);
+        print("x: " @ pt2.getX());
+    }
+
+main();

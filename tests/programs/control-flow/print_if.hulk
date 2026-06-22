@@ -1,0 +1,2 @@
+x = 4;
+print(if (x % 2 == 0) "Even" else "Odd");

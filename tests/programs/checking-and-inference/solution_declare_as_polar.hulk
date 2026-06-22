@@ -1,0 +1,39 @@
+/*
+ * SOLUCION 3: Declarar pt como PolarPoint directamente
+ *
+ * Si no se necesita polimorfismo, se declara pt con tipo
+ * estatico PolarPoint. rho() es accesible directamente.
+ *
+ * Documentacion (Type Checking - Typing variables):
+ *   "Las variables pueden ser anotadas explicitamente con tipo
+ *    en las expresiones let." (docs/hulk.md, seccion "Type Checking")
+ *
+ * Diferencia con la solucion 1: aca pt solo puede contener
+ * PolarPoint (o sus subtipos), mientras que con rho() en Point
+ * se podria llamar a rho polimorficamente desde cualquier subtipo.
+ */
+
+type PolarPoint inherits Point {
+  rho() => sqrt(self.getX() ^ 2 + self.getY() ^ 2);
+}
+
+type Point(x, y) {
+    x:Number = x;
+    y:Number = y;
+
+    getX() => self.x;
+    getY() => self.y;
+
+    setX(x) => self.x := x;
+    setY(y) => self.y := y;
+}
+
+function main() => let pt:PolarPoint = new PolarPoint(3,4), pt2:Point = new Point(1,2) in
+    {
+        print("rho: " @ pt.rho());
+        print("x: " @ pt2.getX());
+        pt2.setX(4);
+        print("x: " @ pt2.getX());
+    }
+
+main();

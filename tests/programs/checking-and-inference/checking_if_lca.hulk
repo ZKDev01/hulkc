@@ -1,0 +1,31 @@
+/*
+ * Type Checking: inferencia de tipo en if (LCA)
+ *
+ * 'x' se asigna con un if cuyas ramas son new B() y new C().
+ * B y C heredan de A. El tipo inferido para x es A, el
+ * ancestro comun mas bajo (LCA) de B y C.
+ *
+ * Documentacion (Type Inference - Type Inference of Expressions):
+ *   "El tipo de expresiones que tienen mas de una rama (if) es
+ *    el ancestro comun mas bajo de los tipos de cada rama, o en
+ *    ultima instancia Object."
+ *   (docs/hulk.md, seccion "Type Inference")
+ *
+ * Documentacion (Type conforming):
+ *   "...podemos hablar del ancestro comun mas bajo de un conjunto
+ *    de tipos T1, T2, ..., Tn, que es el tipo mas especifico T
+ *    tal que todos los Ti se ajustan a T."
+ *   (docs/hulk.md, seccion "Type Checking")
+ */
+
+type A {
+  ok() => "A";
+}
+type B inherits A {
+  ok() => "A -> B";  
+}
+type C inherits A {
+  ok() => "A -> C";
+}
+
+let x:A = if (rand() > 0.5) new B() else new C() in { print(x.ok()); }

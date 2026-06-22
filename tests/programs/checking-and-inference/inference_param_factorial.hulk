@@ -1,0 +1,15 @@
+/*
+ * Inferencia: parametro en factorial (uso aritmetico) -> Number
+ *
+ * 'x' se usa en 'x+1' y en 'range(1, x+1)'. La suma requiere
+ * Number, y range espera Number. Se infiere Number.
+ *
+ * Documentacion (Type Inference - Examples of ad-hoc Type Inference):
+ *   "Por la misma razon, en la siguiente funcion, el tipo del
+ *    argumento x deberia inferirse como Number."
+ *   (docs/hulk.md, seccion "Type Inference")
+ */
+
+function fact(x) => let f = 1 in for (i in range(1, x+1)) f := f * i;
+
+print(fact(5));

@@ -1,0 +1,17 @@
+/*
+ * ERROR: Usos incompatibles del mismo parametro
+ *
+ * 'x' se usa como Number (en 'x + 1') y como operando de String
+ * (en lado derecho de @: '... @ x'). Estos son tipos en ramas
+ * diferentes de la jerarquia (Number -> Object, String -> Object),
+ * por lo que la inferencia debe fallar.
+ *
+ * Documentacion (Type Inference - Type Inference of Symbols):
+ *   "Si mas de un tipo en diferentes ramas de la jerarquia de tipos
+ *    fuera consistente, el mecanismo de inferencia de tipos debe fallar."
+ *   (docs/hulk.md, seccion "Type Inference")
+ */
+
+function bad(x) => x + 1 @ x;
+
+print(bad(5));

@@ -1,0 +1,10 @@
+/*
+ * Inferencia: parametro usado con negacion logica -> Boolean
+ *
+ * 'b' se usa en '!b'. El operador '!' solo acepta Boolean.
+ * Se infiere Boolean para 'b'.
+ */
+
+function negate(b) => !b;
+
+let r = if (negate(true)) 1 else 0 in print(r);

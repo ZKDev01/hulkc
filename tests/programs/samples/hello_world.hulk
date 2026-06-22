@@ -1,0 +1,6 @@
+type Main {
+	msg: String = "Hello World";
+	run() => print(this.msg);
+}
+
+let m = new Main() in m.run();

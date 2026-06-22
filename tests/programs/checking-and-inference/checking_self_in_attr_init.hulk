@@ -1,0 +1,19 @@
+/*
+ * ERROR: 'self' usado en inicializacion de atributo
+ *
+ * En las expresiones de inicializacion de atributos, no se
+ * permite usar 'self' (ni 'base'). Los atributos se inicializan
+ * independientemente y no pueden depender de la instancia.
+ *
+ * Documentacion (Verificacion de inicializacion de atributos):
+ *   "Las expresiones de inicializacion no pueden usar self ni
+ *    otros atributos. Solo pueden referirse a los argumentos del
+ *    tipo y a simbolos globales."
+ *   (TYPES.md, seccion "Analisis Semantico")
+ */
+
+type A {
+    x = self;
+}
+
+let a = new A() in 1;

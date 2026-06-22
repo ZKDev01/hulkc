@@ -1,0 +1,1 @@
+let x = [1, 2, 3, "a"] in for (e in x) print(e);

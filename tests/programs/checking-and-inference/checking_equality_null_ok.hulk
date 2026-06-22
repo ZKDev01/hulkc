@@ -1,0 +1,12 @@
+/*
+ * Type Checking: Operadores '==' y '!=' con null (OK)
+ *
+ * Se verifica que se permita la comparación de instancias de tipos
+ * definidos por el usuario con 'null'.
+ *
+ * La documentación de la característica 'null' indica que estas
+ * comparaciones deben ser válidas.
+ */
+
+type A { x = 1; }
+let a = new A() in print(a != null); // OK

@@ -1,0 +1,9 @@
+type A { }
+type B inherits A { }
+type C inherits A { }
+
+let x = [ if (rand() > 0.5) new B() else new C() | x in range(0,5) ] in 
+  for (v in x) {
+    if (v is B) print("B");
+    if (v is C) print("C");
+  };

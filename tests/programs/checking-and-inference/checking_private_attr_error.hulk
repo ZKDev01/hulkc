@@ -1,0 +1,18 @@
+/*
+ * ERROR: Acceso a atributo privado desde fuera del tipo
+ *
+ * 'x' es un atributo de Point, y es privado. Intentar acceder
+ * a 'p.x' desde la expresion global (fuera del tipo) es un
+ * error semantico.
+ *
+ * Documentacion (Analisis Semantico - Resolucion de self y base):
+ *   "Los atributos son privados; los metodos publicos."
+ *   (TYPES.md, seccion "Analisis Semantico")
+ */
+
+type Point {
+    x: Number = 0;
+}
+
+let p = new Point() in
+    print(p.x);

@@ -1,0 +1,30 @@
+function init() {
+  let a = 42 in if (a % 2 == 0) print("even") else print("odd");
+  let a = 42 in print(if (a % 2 == 0) "even" else "odd");
+};
+
+function if_block_expression() {
+  let a = 42 in
+	  if (a % 2 == 0) {
+		  print(a);
+		  print("Even");
+	  }
+	  else print("Odd");
+};
+
+function multiple_branches() {
+  let a = 42, let mod = a % 3 in
+    print(
+		  if (mod == 0) "Magic"
+      elif(mod % 3 == 1) "Woke"
+		  else "Dumb"
+	  );
+};
+
+function main(param) {
+  init();
+  if_block_expression();
+  multiple_branches();
+};
+
+let param = 0 in main(param)

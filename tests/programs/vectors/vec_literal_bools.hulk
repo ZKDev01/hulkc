@@ -1,0 +1,6 @@
+let v = [true, false, true] in {
+  if (v[0]) print(v[0]);
+  if (v[1]) print(v[1]);
+  if (v[2]) print(v[2]);
+  print(true);
+}

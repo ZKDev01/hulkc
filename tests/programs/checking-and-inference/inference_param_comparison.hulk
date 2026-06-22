@@ -1,0 +1,10 @@
+/*
+ * Inferencia: parametro usado en comparacion -> Number
+ *
+ * 'x' se usa en 'x > 0'. Los operadores de comparacion
+ * (<, >, <=, >=) requieren Number. Se infiere Number.
+ */
+
+function isPositive(x) => x > 0;
+
+let r = if (isPositive(5)) 1 else 0 in print(r);

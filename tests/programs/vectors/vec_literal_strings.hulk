@@ -1,0 +1,4 @@
+let v = ["hello", "world", "hulk"] in {
+  print(v[0] @ " " @ v[1] @ " " @ v[2]);
+  print(v[0] @@ v[1] @@ v[2]);
+}

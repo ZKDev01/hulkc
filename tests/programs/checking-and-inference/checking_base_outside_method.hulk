@@ -1,0 +1,16 @@
+/*
+ * ERROR: 'base' usado fuera de un metodo
+ *
+ * 'base' solo tiene significado dentro de un metodo de un tipo
+ * que tenga un padre. Fuera de un metodo (en la expresion global,
+ * dentro de una funcion, etc.), no esta definido.
+ *
+ * Documentacion (Resolucion de self y base):
+ *   "base solo es valido dentro de un metodo y si el tipo tiene
+ *    padre. Se usa para invocar la implementacion heredada."
+ *   (TYPES.md, seccion "Resolucion de self y base")
+ */
+
+type A { x = 0; }
+
+let a = new A() in base;

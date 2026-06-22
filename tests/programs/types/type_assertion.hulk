@@ -1,0 +1,12 @@
+type Point2D {
+  x: Number = 0;
+  y: Number = 0;
+  describe(): String => "(" @ self.x @ ", " @ self.y @ ")";
+}
+
+type Point3D inherits Point2D {
+  z: Number = 0;
+  describe3D(): String => "(" @ x @ ", " @ y @ ", " @ z @ ")";
+}
+
+let p = new Point3D() in print(p.describe3D());

@@ -1,0 +1,1 @@
+type Point { x = 0; getX() => x; } let p = new Point() in print(p.getX());

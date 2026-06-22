@@ -1,0 +1,22 @@
+/*
+ * ERROR: Sobrescritura de metodo con firma diferente
+ *
+ * A define f(x: Number): Number. B intenta sobrescribir con
+ * f(x: String): Number. La firma del parametro cambia de
+ * Number a String, lo cual no esta permitido.
+ *
+ * Documentacion (Polimorfismo y sobrescritura de metodos):
+ *   "Al sobrescribir, la firma debe ser exactamente la misma
+ *    (tipos de parametros y retorno iguales)."
+ *   (TYPES.md, seccion "Polimorfismo y sobrescritura de metodos")
+ */
+
+type A {
+    f(x: Number): Number => x;
+}
+
+type B inherits A {
+    f(x: String): Number => 42;
+}
+
+let x = new B() in x.f(5);

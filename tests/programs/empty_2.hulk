@@ -1,0 +1,10 @@
+type NothingType {
+  msg = "hello?";
+
+  getMsg() => self.msg;
+}
+
+function nothing() {
+  obj = new NothingType();
+  print(obj.getMsg());
+}

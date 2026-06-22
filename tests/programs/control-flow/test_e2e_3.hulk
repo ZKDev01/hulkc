@@ -1,0 +1,9 @@
+x = 1;
+print(x);
+let y = 1, x = {print("x scope let: " @ x); x := x + 2;}, z = y + x in { 
+  print("x scope interno: " @ x);
+  x := x + 1; 
+  print("x despues de la suma: " @ x); 
+  print("un z: " @ z);
+}
+print(x);

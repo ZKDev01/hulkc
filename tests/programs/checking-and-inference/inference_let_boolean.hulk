@@ -1,0 +1,9 @@
+/*
+ * Inferencia: variable let con booleano -> Boolean
+ *
+ * 'b' se inicializa con 'true' (literal Boolean). Se infiere
+ * que 'b' es Boolean, lo que permite usarlo directamente en
+ * la condicion del if.
+ */
+
+let b = true in if (b) 1 else 0;

@@ -1,0 +1,18 @@
+/*
+ * Inferencia: parametro usado como destino de llamada a metodo
+ *
+ * 'x' se usa en 'x.f()'. El TypeInference busca en la jerarquia
+ * de tipos cual tiene un metodo llamado 'f'. Solo 'A' tiene 'f',
+ * por lo que 'x' se infiere como tipo 'A'.
+ *
+ * Documentacion (Type Inference - A General Strategy for Type Inference):
+ *   "el mecanismo de inferencia de tipos puede determinar que,
+ *    sea cual sea el tipo que tenga x, debe soportar un metodo f."
+ *   (docs/hulk.md, seccion "Type Inference")
+ */
+
+type A { f(): Number => 42; }
+
+function callF(x) => x.f();
+
+let a = new A() in print(callF(a));

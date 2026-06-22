@@ -1,0 +1,10 @@
+/*
+ * Inferencia: parametros usados en AND logico -> Boolean
+ *
+ * 'a' y 'b' se usan en 'a & b'. El operador '&' solo acepta
+ * Boolean para ambos operandos. Se infiere Boolean.
+ */
+
+function both(a, b) => a & b;
+
+let r = if (both(true, false)) 1 else 0 in print(r);

@@ -1,0 +1,18 @@
+type Wrapper(activator) {
+  activator:Boolean = activator;
+
+  getActivator():Boolean => activator;
+}
+
+function main() { 
+  function alternative(wrapper: Wrapper, msg) {
+    if (wrapper.getActivator()) print(msg)
+    else print("Sorry, the activator is" @@ wrapper.getActivator())
+  }
+  
+  var = new Wrapper(rand() > 0.5);
+  alternative(var, "Hello World");
+}
+main();
+
+

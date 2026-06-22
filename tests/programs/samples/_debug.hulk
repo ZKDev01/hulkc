@@ -1,0 +1,2 @@
+type MyNum inherits Number { }
+let x = new MyNum() in 1

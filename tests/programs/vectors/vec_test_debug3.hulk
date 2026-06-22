@@ -1,0 +1,1 @@
+let v:Number[] = [] in for (i in v) print(i);

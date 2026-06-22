@@ -1,0 +1,12 @@
+type Counter {
+  value = 0;
+    
+  inc() => self.value := self.value + 1;
+  dec() => self.value := self.value - 1;
+  get() => self.value;
+}
+
+let c = new Counter() in {
+  c.inc(); c.inc(); c.dec();
+  print(c.get());  // debe imprimir 1
+}

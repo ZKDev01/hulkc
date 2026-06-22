@@ -1,0 +1,7 @@
+let v = [10, 20, 30, 40, 50] in
+let i = 0 in {
+  while (i < v.size()) {
+    print(v[i]);
+    i := i + 1;
+  };
+}

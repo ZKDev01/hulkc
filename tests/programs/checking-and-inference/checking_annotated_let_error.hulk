@@ -1,0 +1,16 @@
+/*
+ * ERROR: Tipo incompatible en declaracion let con anotacion
+ *
+ * Se declara 'let x: Number = "hello"'. El tipo inferido para
+ * la expresion de inicializacion es String, pero el tipo anotado
+ * es Number. El TypeChecker reporta que String no es subtipo de
+ * Number.
+ *
+ * Documentacion (Type Checking - Typing variables):
+ *   "El verificador de tipos comprobara que el tipo inferido
+ *    para la expresion de inicializacion es compatible con el
+ *    tipo anotado."
+ *   (docs/hulk.md, seccion "Type Checking")
+ */
+
+let x: Number = "hello" in print(x);

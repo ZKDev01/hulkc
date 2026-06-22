@@ -1,0 +1,22 @@
+function getX() => "ERROR";
+
+type Point {
+	x:Number = 0;
+	y:Number = 0;
+	
+	getX() => self.x;
+	getY() => self.y;
+	
+	setX() => self.x := x;
+	setY() => self.y := y;
+
+	describe() => "x: " @ self.getX() @ "; y: " @ self.getY();
+	describe_wrong() => "x: " @ getX() @ "; y: " @ self.getY();
+}
+
+function main() => let pt:Point = new Point() in {
+	print(pt.describe());	
+	print(pt.describe_wrong());
+}
+	
+main();

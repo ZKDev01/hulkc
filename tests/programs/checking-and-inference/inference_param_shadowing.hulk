@@ -1,0 +1,16 @@
+/*
+ * Inferencia: shadowing del parametro en let
+ *
+ * El parametro 'x' es sombreado por 'let x = 5' dentro del
+ * cuerpo. Al estar sombreado, el parametro original no se usa
+ * directamente en el cuerpo (se usa la variable local 'x').
+ * La inferencia del parametro 'x' queda indeterminada, y el
+ * TypeChecker usara Number como fallback.
+ *
+ * El resultado de la funcion siempre es 5, ignorando el
+ * parametro.
+ */
+
+function f(x) => let x = 5 in x;
+
+print(f(10));

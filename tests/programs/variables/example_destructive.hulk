@@ -1,0 +1,8 @@
+let a = 0 in {
+	let a = a in {
+		print(a); // output: 0
+		a := 1;   // se sobrescribe
+		print(a); // output: 1
+	}
+	print(a);
+}

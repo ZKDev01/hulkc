@@ -1,0 +1,19 @@
+/*
+ * Inferencia: atributo sin anotacion -> tipo de su inicializacion
+ *
+ * Los argumentos de tipo 'x' e 'y' no tienen anotacion, por lo
+ * que se infieren como Number (fallback). El atributo 'z' se
+ * inicializa con 'x + y', que es Number. Se infiere Number para 'z'.
+ *
+ * Documentacion (Type Inference - Type Inference of Symbols):
+ *   "De manera similar, en una declaracion de atributo que no esta
+ *    anotada con tipo, el mecanismo debe asignar un tipo que sea
+ *    equivalente al tipo inferido para su expresion de inicializacion."
+ *   (docs/hulk.md, seccion "Type Inference")
+ */
+
+type Point(x, y) {
+    z = x + y;
+}
+
+let p = new Point(3, 4) in print("ok");

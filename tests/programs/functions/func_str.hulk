@@ -1,0 +1,4 @@
+let input = "Raimel" in {
+  function show_msg(msg) => "Hello" @@ msg;
+  print(show_msg(input)); 
+}

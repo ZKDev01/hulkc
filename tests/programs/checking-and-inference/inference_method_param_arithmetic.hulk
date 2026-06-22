@@ -1,0 +1,15 @@
+/*
+ * Inferencia: parametro de metodo en operacion aritmetica -> Number
+ *
+ * El parametro 'x' del metodo 'double' se usa en 'x * 2'.
+ * Se infiere Number para 'x' por el uso aritmetico.
+ *
+ * La inferencia tambien aplica a parametros de metodos, no solo
+ * de funciones globales.
+ */
+
+type Calc {
+    double(x) => x * 2;
+}
+
+let c = new Calc() in print(c.double(5));

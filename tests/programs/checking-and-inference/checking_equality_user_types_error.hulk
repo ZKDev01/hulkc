@@ -1,0 +1,12 @@
+/*
+ * Type Checking: Operadores '==' y '!=' con tipos definidos por el usuario (ERROR)
+ *
+ * Se verifica que no se permita la comparación de instancias de tipos
+ * definidos por el usuario con '==' o '!='.
+ *
+ * La documentación (Type Checker) indica que estos operadores no están
+ * soportados para tipos de usuario.
+ */
+
+type A { x = 1; }
+let a = new A(), b = new A() in print(a == b); // ERROR

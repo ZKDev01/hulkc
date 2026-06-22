@@ -1,0 +1,16 @@
+type Shape {
+  area() => 0;
+}
+type Circle(radius) inherits Shape {
+  radius = radius;
+  area() => PI * radius^2;
+}
+type Square(side) inherits Shape {
+  side = side;
+  area() => side * side;
+}
+let c = new Circle(5) in
+let s = new Square(4) in {
+  print(c.area());
+  print(s.area());
+}

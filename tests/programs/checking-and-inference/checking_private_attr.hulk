@@ -1,0 +1,20 @@
+/*
+ * Type Checking: atributos privados (acceso correcto)
+ *
+ * Los atributos son privados al tipo que los define. Solo se
+ * pueden acceder desde metodos del mismo tipo (via self o por
+ * nombre directo). Desde fuera, se accede a traves de metodos
+ * publicos como getX().
+ *
+ * Documentacion (Analisis Semantico - Resolucion de self y base):
+ *   "Los atributos son privados; los metodos publicos."
+ *   (TYPES.md, seccion "Analisis Semantico")
+ */
+
+type Point {
+    x: Number = 0;
+    getX():Number => self.x;
+}
+
+let p = new Point() in
+    print(p.getX());

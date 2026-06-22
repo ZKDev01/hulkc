@@ -1,0 +1,16 @@
+type A { f() => "A"; }
+type B inherits A { f() => "B"; g() => "other function"; }
+
+let total = iters = 10 in while (iters > 0)
+  let x: A = if (rand() <= 0.5) new B() else new A() in {
+    print("Iter: " @ (total - (iters - 1)));
+    iters := iters - 1;
+
+    if (x is B) {
+      let y = x as B in { print(y.f()); print(y.g()); }
+    } else {
+      print(x.f());
+    }
+    
+    print("");
+  }

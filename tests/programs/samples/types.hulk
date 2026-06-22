@@ -1,0 +1,25 @@
+
+type PolarPoint inherits Point {
+  rho() => sqrt(self.getX() ^ 2 + self.getY() ^ 2);
+}
+
+type Point(x, y) {
+  x = x;
+  y = y;
+
+  getX() => self.x;
+  getY() => self.y;
+
+  setX() => self.x := x;
+  setY() => self.y := y;
+}
+
+
+function main() {
+  let pt = new Point(3, 4) in 
+    print("x: " @ pt.getX() @ "; y: " @ pt.getY());
+  
+  let pt2 = new PolarPoint(3, 4) in 
+    print("rho: " @ pt2.rho());
+}
+main();

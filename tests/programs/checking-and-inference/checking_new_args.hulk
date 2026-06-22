@@ -1,0 +1,19 @@
+/*
+ * Type Checking: instanciacion con argumentos correctos
+ *
+ * El tipo Point declara dos argumentos de tipo (x, y) con
+ * anotacion Number. Al hacer new Point(3, 4), se verifica
+ * que la cantidad y tipos de argumentos coincidan.
+ *
+ * Documentacion (Instanciacion - new T(args)):
+ *   "El numero y tipo de los argumentos debe coincidir con
+ *    los parametros declarados en T."
+ *   (TYPES.md, seccion "Instanciacion")
+ */
+
+type Point(x: Number, y: Number) {
+    x: Number = x;
+    y: Number = y;
+}
+
+let p = new Point(3, 4) in print("ok");

@@ -1,0 +1,7 @@
+let v = [10, 20, 30, 40, 50] in {
+  print(v[0]);
+  print(v[1]);
+  print(v[2]);
+  print(v[3]);
+  print(v[4]);
+}

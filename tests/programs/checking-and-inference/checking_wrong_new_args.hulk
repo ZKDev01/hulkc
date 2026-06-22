@@ -1,0 +1,19 @@
+/*
+ * ERROR: Cantidad incorrecta de argumentos en new
+ *
+ * Point declara dos argumentos de tipo (x, y) pero se
+ * intenta instanciar con un solo argumento: new Point(3).
+ * El TypeChecker reporta que se esperaban 2 argumentos.
+ *
+ * Documentacion (Instanciacion - new T(args)):
+ *   "El numero y tipo de los argumentos debe coincidir con
+ *    los parametros declarados en T."
+ *   (TYPES.md, seccion "Instanciacion")
+ */
+
+type Point(x: Number, y: Number) {
+    x: Number = x;
+    y: Number = y;
+}
+
+let p = new Point(3) in print("ok");

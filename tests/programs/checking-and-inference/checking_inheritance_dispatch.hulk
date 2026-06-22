@@ -1,0 +1,32 @@
+/*
+ * Type Checking: herencia y dispatch dinamico
+ *
+ * Animal define sound(). Dog y Cat lo sobrescriben.
+ * La funcion makeSound recibe un Animal y llama a sound().
+ * En tiempo de ejecucion, se hace dispatch dinamico al
+ * metodo correcto segun el tipo real del objeto.
+ *
+ * Documentacion (Polymorphism):
+ *   "Los metodos son virtuales por defecto."
+ *   "Al sobrescribir, la firma debe ser exactamente la misma."
+ *   (TYPES.md, seccion "Polimorfismo y sobrescritura de metodos")
+ */
+
+type Animal {
+    sound() => "...";
+}
+
+type Dog inherits Animal {
+    sound() => "woof";
+}
+
+type Cat inherits Animal {
+    sound() => "meow";
+}
+
+function makeSound(a: Animal) => a.sound();
+
+{
+    print(makeSound(new Dog()));
+    print(makeSound(new Cat()));
+}

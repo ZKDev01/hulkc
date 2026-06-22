@@ -1,0 +1,41 @@
+function while_loop_example_1(a) {
+  while (a >= 0) {
+    print(a);
+    a := a - 1;
+  }
+}
+
+function operator_sum(a,b) => a + b;
+
+function while_loop_example_2(b) {
+  let a = 10 in while (a >= 0) {
+    print(operator_sum(a, b));
+    a := a - 1;
+  }
+}
+
+function for_loop_example() {
+  print("range(0,10)")
+  for (x in range(0, 10)) print(x);
+
+  print("iterable");
+  let iterable = range(0, 10) in 
+    while(iterable.next())
+      let x = iterable.current() in print(x);
+}
+
+function gcd(a, b) => while (a > 0)
+  let m = a % b in {
+    b := a; 
+    a := m;
+  };
+
+function main() {
+  print("While-Loop Example");
+  while_loop_example_1(5);
+  print("For-Loop Example");
+  for_loop_example();
+  print("GCD");
+  print(gcd(3,6));
+}
+main();

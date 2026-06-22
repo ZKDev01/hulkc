@@ -1,0 +1,5 @@
+{
+    let b = true in if (b) print("true branch") else print("false branch");
+    // let b = true in print(b @ " branch" @ (! b)); <- This work in the future!
+    let s = "hello" in print(s);
+}

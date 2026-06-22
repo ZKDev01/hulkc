@@ -1,0 +1,14 @@
+let v:Number[] = [] in {
+  v.append(10);
+  v.append(20);
+  v.append(30);
+  print(v.size());
+  let v2 = [1, 2, 3] in {
+    v2.append(4);
+    print(v2.size());
+    print(v2[3]);
+    v2[3] := v[1] + v2[3] + v[3];
+    print(v2[3]);
+    print(v[v2[0]]);
+  };
+}

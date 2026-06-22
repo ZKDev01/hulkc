@@ -1,0 +1,29 @@
+/*
+ * Type Checking: self dentro de metodos
+ *
+ * Dentro de un metodo, 'self' se refiere a la instancia actual
+ * y tiene el tipo del contenedor. Se usa self para acceder a
+ * atributos y metodos propios.
+ *
+ * Documentacion (Typing attributes and type arguments):
+ *   "Dentro de los metodos de un tipo T, el simbolo self definido
+ *    implicitamente siempre se asume como si estuviera anotado
+ *    con el tipo T."
+ *   (docs/hulk.md, seccion "Type Checking")
+ *
+ * Los atributos son privados: solo accesibles desde metodos del
+ * mismo tipo (o mediante self dentro del tipo).
+ */
+
+type Person(firstname: String, lastname: String) {
+  firstname: String = firstname;
+  lastname: String = lastname;
+
+  fullName_1():String => self.firstname @ " " @ self.lastname;
+  fullName_2():String => self.firstname @@ self.lastname;
+}
+
+let p = new Person("Phil", "Collins") in { 
+  print("Full Name: " @ p.fullName_1());
+  print("Full Name: " @ p.fullName_2());
+}

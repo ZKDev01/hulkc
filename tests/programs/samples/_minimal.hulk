@@ -1,0 +1,7 @@
+type A { f() => 1; }
+type B { f() => 2; }
+let a = new A() in
+let b = new B() in {
+  print(a.f());
+  print(b.f());
+}

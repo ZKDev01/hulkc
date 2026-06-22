@@ -1,0 +1,10 @@
+/*
+ * Inferencia: parametro dentro del cuerpo de un let -> Number
+ *
+ * 'x' se usa en 'x + 1' dentro del cuerpo del let. El uso
+ * aritmetico infiere Number.
+ */
+
+function f(x) => let y = x + 1 in y;
+
+print(f(5));

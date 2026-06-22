@@ -1,0 +1,22 @@
+function cot(x) => 1 / tan(x);
+function tan(x) => sin(x) / cos(x);
+
+function this_function_is_possible() => {
+  print("This function is possible, but, ...");
+};
+
+function operate(x, y) {
+	print("Suma: " @ (x + y));
+	print("Resta: " @ (x - y));
+	print("Multiplicacion: " @ (x * y));
+	print("Division: " @ (x / y));
+};
+
+{
+  print(tan(PI) ^ 2 + cot(PI) ^ 2);
+  operate(2, 3);
+  this_function_is_possible();
+  operate(0, 1);
+  operate(1, 0);
+  
+}

@@ -1,0 +1,41 @@
+/*
+ * SOLUCION 1: Anadir rho() como metodo virtual en Point
+ *
+ * Se declara rho() en Point con un valor por defecto (0),
+ * y PolarPoint lo sobrescribe con el calculo real.
+ * Ahora pt.rho() es valido porque Point tiene el metodo,
+ * y en tiempo de ejecucion se hace dispatch dinamico al
+ * metodo de PolarPoint.
+ *
+ * Documentacion (Type Checking - Typing methods):
+ *   "Dentro de los metodos de un tipo T, el simbolo self definido
+ *    implicitamente siempre se asume como si estuviera anotado
+ *    con el tipo T." (docs/hulk.md, seccion "Type Checking")
+ */
+
+type PolarPoint inherits Point {
+  rho() => sqrt(self.getX() ^ 2 + self.getY() ^ 2);
+}
+
+type Point(x, y) {
+    x:Number = x;
+    y:Number = y;
+
+    getX() => self.x;
+    getY() => self.y;
+
+    setX(x) => self.x := x;
+    setY(y) => self.y := y;
+
+    rho() => 0;
+}
+
+function main() => let pt:Point = new PolarPoint(3,4), pt2:Point = new Point(1,2) in
+    {
+        print("rho: " @ pt.rho());
+        print("x: " @ pt2.getX());
+        pt2.setX(4);
+        print("x: " @ pt2.getX());
+    }
+
+main();

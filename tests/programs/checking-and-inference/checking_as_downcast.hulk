@@ -1,0 +1,28 @@
+/*
+ * Type Checking: downcasting con 'as'
+ *
+ * Se declara x: A (tipo estatico A) que puede ser B o C en
+ * tiempo de ejecucion. Se usa 'is' para verificar, luego 'as'
+ * para hacer downcasting a B y acceder al metodo foo().
+ *
+ * Documentacion (Downcasting):
+ *   "Puedes usar el operador as para hacer un Downcasting de una
+ *    expresion a un tipo estatico dado. El resultado es un error
+ *    en tiempo de ejecucion si la expresion no es del tipo dinamico
+ *    adecuado, lo que significa que siempre debes probar si no
+ *    estas seguro."
+ *   (docs/hulk.md, seccion "Type Checking")
+ */
+
+type A {}
+type B inherits A {
+    foo(): Number => 42;
+}
+type C inherits A {}
+
+let x: A = if (rand() > 0.5) new B() else new C() in
+    if (x is B)
+        let y: B = x as B in
+            print(y.foo())
+    else
+        print("not B");

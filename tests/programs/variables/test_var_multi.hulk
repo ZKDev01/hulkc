@@ -1,0 +1,4 @@
+{
+    print(let a = 6, b = a * 7 in b);
+    print(let number = 42, text = "meaning" in text);
+}

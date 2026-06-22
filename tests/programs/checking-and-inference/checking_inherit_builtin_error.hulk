@@ -1,0 +1,18 @@
+/*
+ * ERROR: Herencia de tipo built-in (Number)
+ *
+ * No se puede heredar de tipos built-in (Number, String, Boolean).
+ * Solo se puede heredar de tipos definidos por el usuario o de
+ * Object (por defecto).
+ *
+ * Documentacion (Construccion de la tabla de simbolos):
+ *   "Verificar que el supertipo exista y no sea Number, String,
+ *    ni Boolean (error semantico si se hereda de ellos)"
+ *   (TYPES.md, seccion "Analisis Semantico")
+ */
+
+type MyNum inherits Number {}
+let x = new MyNum() in print("ok");
+
+type MyObj inherits Object {}
+let x:Object = new MyObj() in print("ok");

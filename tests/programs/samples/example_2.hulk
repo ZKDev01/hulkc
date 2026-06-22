@@ -1,0 +1,10 @@
+function cot(x) => 1 / tan(x);
+function tan(x) => sin(x) / cos(x);
+
+{  
+  print(PI);
+  print(3 * PI);
+  print(tan(PI) ^ 2 + cot(PI) ^ 2);
+  print(tan(PI));
+  print(tan(3 * PI)); 
+}

@@ -1,0 +1,7 @@
+let row1 = [1, 2, 3] in
+let row2 = [4, 5, 6] in
+let matrix = [row1, row2] in {
+  for (row in matrix) {
+    print(row[0] @@ row[1] @@ row[2]);
+  };
+}

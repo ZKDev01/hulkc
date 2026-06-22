@@ -1,0 +1,10 @@
+/*
+ * Este código debe reportar error porque los vectores tienen un tipo fijo (no puede almacenar dos tipos de datos al mismo tiempo)
+ */
+
+
+let v:Object[] = [42, "answer"] in {
+  print(v.size());
+  v.append(true);
+  print(v.size());
+}

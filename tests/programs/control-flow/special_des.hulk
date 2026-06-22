@@ -1,0 +1,9 @@
+let a = 0 in {
+  print(a);
+  let b = a := 1 in {
+		print(a);
+		print(b);
+	};
+  print(a);
+}
+// print(a); (error semántico: a no está definida) 

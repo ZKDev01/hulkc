@@ -1,0 +1,18 @@
+/*
+ * Inferencia: parametros usados en suma -> Number
+ *
+ * 'a' y 'b' se usan en 'a + b'. El operador '+' requiere
+ * operandos Number, por lo que ambos parametros se infieren
+ * como Number.
+ *
+ * Documentacion (Type Inference - Type Inference of Symbols):
+ *   "En una funcion o metodo, cuando un argumento no esta anotado
+ *    con tipo, el mecanismo de inferencia de tipos debe asignar
+ *    el tipo mas bajo (mas especifico) que seria consistente con
+ *    el uso de ese argumento en el cuerpo."
+ *   (docs/hulk.md, seccion "Type Inference")
+ */
+
+function add(a, b) => a + b;
+
+print(add(3, 4));

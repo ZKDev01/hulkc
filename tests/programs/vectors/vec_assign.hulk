@@ -1,0 +1,11 @@
+let v = [1, 2, 3, 4, 5] in {
+  print(v[0]);
+  print(v[1]);
+  v[0] := 100;
+  v[1] := 200;
+  print(v[0]);
+  print(v[1]);
+  v[10] = 10;
+  print(v[10]);
+  for (s in v) print(s);
+}

@@ -1,0 +1,13 @@
+{
+    let a = 20 in {
+        let a = 42 in print(a);
+    };
+    let a = 0 in {
+        a := 1;
+        print(a);
+    };
+    let x = 7, y = 3 in {
+        print(x + y);
+        print(x - y);
+    };
+}

@@ -1,0 +1,11 @@
+/*
+ * Inferencia: parametro como operando de @ -> String
+ *
+ * 'msg' se usa en 'msg @ "!"'. El operador '@' requiere String
+ * a la izquierda. Como 'msg' esta a la izquierda, se infiere
+ * String.
+ */
+
+function addSuffix(msg) => msg @ "!";
+
+print(addSuffix("Hi"));

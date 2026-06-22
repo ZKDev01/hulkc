@@ -1,0 +1,17 @@
+/*
+ * Type Checking: funcion con anotaciones de tipo explicitas
+ *
+ * Se anotan tanto los parametros como el retorno con Number.
+ * El TypeChecker verifica que el cuerpo (sin(x)/cos(x)) sea
+ * consistente con las anotaciones.
+ *
+ * Documentacion (Typing functions and methods):
+ *   "En el lado de la declaracion, el verificador de tipos
+ *    comprobara que el cuerpo del metodo usa los tipos de una
+ *    manera consistente con su declaracion."
+ *   (docs/hulk.md, seccion "Type Checking")
+ */
+
+function tan(x: Number): Number => sin(x) / cos(x);
+
+print(tan(3.14159 / 4));

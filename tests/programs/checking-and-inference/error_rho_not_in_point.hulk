@@ -1,0 +1,40 @@
+/*
+ * ERROR: Tipo 'Point' no tiene metodo 'rho'
+ *
+ * Este es el error original del archivo ERROR.md.
+ * pt se declara con tipo estatico 'Point', pero se inicializa
+ * con un PolarPoint. Al llamar pt.rho(), el TypeChecker busca
+ * 'rho' en el tipo estatico 'Point' y no lo encuentra.
+ *
+ * Documentacion (Type Checking - Typing variables):
+ *   "El verificador de tipos comprobara que el tipo inferido para
+ *    la expresion de inicializacion es compatible con el tipo anotado."
+ *   (docs/hulk.md, seccion "Type Checking")
+ *
+ * SOLUCION: Ver los archivos solution_*.hulk
+ */
+
+type PolarPoint inherits Point {
+  rho() => sqrt(self.getX() ^ 2 + self.getY() ^ 2);
+}
+
+type Point(x, y) {
+    x:Number = x;
+    y:Number = y;
+
+    getX() => self.x;
+    getY() => self.y;
+
+    setX(x) => self.x := x;
+    setY(y) => self.y := y;
+}
+
+function main() => let pt:Point = new PolarPoint(3,4), pt2:Point = new Point(1,2) in
+    {
+        print("rho: " @ pt.rho());
+        print("x: " @ pt2.getX());
+        pt2.setX(4);
+        print("x: " @ pt2.getX());
+    }
+
+main();

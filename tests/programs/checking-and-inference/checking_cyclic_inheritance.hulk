@@ -1,0 +1,16 @@
+/*
+ * ERROR: Herencia ciclica
+ *
+ * A hereda de B y B hereda de A, formando un ciclo.
+ * El TypeChecker detecta y rechaza esta situacion.
+ *
+ * Documentacion (Construccion de la tabla de simbolos):
+ *   "Detectar ciclos en la jerarquia (ej: A inherits B y B
+ *    inherits A, o A inherits A)"
+ *   (TYPES.md, seccion "Analisis Semantico")
+ */
+
+type A inherits B {}
+type B inherits A {}
+
+let x = new A() in 1;

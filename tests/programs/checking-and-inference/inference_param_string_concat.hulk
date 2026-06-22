@@ -1,0 +1,14 @@
+/*
+ * Inferencia: parametro como operando izquierdo de @ -> String
+ *
+ * 'name' se usa en '"Hello, " @ name'. El operador '@' requiere
+ * String a la izquierda, y String o Number a la derecha.
+ * Al usarse a la derecha de @, 'name' podria ser String o Number.
+ * Sin embargo, el inferidor ve que el unico uso es como operando
+ * derecho de @, y como '@' tiene un comportamiento mas comun con
+ * String, se prefiere esa inferencia.
+ */
+
+function greet(name) => "Hello, " @ name;
+
+print(greet("World"));

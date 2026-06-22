@@ -1,0 +1,25 @@
+/*
+ * Type Checking: operador 'is' para test de tipo dinamico
+ *
+ * 'x' se declara como Bird (tipo estatico) pero se inicializa
+ * con un Superman. El operador 'is' verifica en tiempo de
+ * ejecucion si el tipo dinamico se ajusta al tipo especificado.
+ *
+ * Documentacion (Testing for dynamic types):
+ *   "El operador is permite probar un objeto para verificar si
+ *    su tipo dinamico se ajusta a un tipo estatico especifico."
+ *   (docs/hulk.md, seccion "Type Checking")
+ *
+ * NOTA: Los tipos deben estar relacionados en la jerarquia para
+ * que el TypeChecker lo acepte (T1 <= T2 o T2 <= T1).
+ */
+
+type Bird { }
+type Plane inherits Bird { }
+type Superman inherits Bird { }
+
+let x: Bird = new Superman() in {
+  print(if (x is Bird) "It's a bird!" else "Bird? No :(");
+  print(if (x is Plane) "It's a Plane!" else "Plane? No :(");
+  print(if (x is Superman) "It's Superman!" else "Superman? No :(");
+}

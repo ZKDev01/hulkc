@@ -1,0 +1,5 @@
+let v = ["a", "b", "c"] in {
+  for (s in v) print(s);
+  v[10] = "z";
+  for (s in v) print(s);
+}

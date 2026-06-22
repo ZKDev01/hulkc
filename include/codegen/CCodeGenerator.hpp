@@ -23,6 +23,7 @@ private:
     std::string resultVar;
     std::string currentTypeName;
     bool inMethod = false;
+    std::string currentMethodName;
     int nextTypeTag = 0;
 
     std::unordered_set<std::string> declaredFunctions;

@@ -361,6 +361,21 @@ void CCodeGenerator::visit(FunctionCallNode* n) {
         a->accept(*this);
         argVars.push_back(resultVar);
     }
+
+    if (n->name == "base") {
+        if (!currentMethodName.empty() && typesByName.count(currentTypeName)) {
+            std::string parent = typesByName[currentTypeName]->parentName;
+            if (!parent.empty() && parent != "Object") {
+                std::string args = "_self";
+                for (auto& v : argVars) args += ", " + v;
+                emitValueResult("mtd_" + parent + "_" + currentMethodName + "(" + args + ")");
+                return;
+            }
+        }
+        emitValueResult("hulk_nul()");
+        return;
+    }
+
     if (n->name == "range") {
         resultVar = newTemp();
         out << "    HulkValue " << resultVar << ";\n";
@@ -432,7 +447,13 @@ void CCodeGenerator::visit(MethodDefNode* n) {
         out << ", HulkValue " << p.name;
     }
     out << ") {\n";
+    bool savedInMethod = inMethod;
+    std::string savedMethodName = currentMethodName;
+    inMethod = true;
+    currentMethodName = n->name;
     n->body->accept(*this);
+    inMethod = savedInMethod;
+    currentMethodName = savedMethodName;
     out << "    return " << resultVar << ";\n";
     out << "}\n\n";
 }

@@ -193,6 +193,7 @@ void CodeGenerator::visit(MethodDefNode* n) {
     std::string savedCode = currentCode;
     int savedTemp = tempCounter;
     int savedLabel = labelCounter;
+    std::string savedMethodName = currentMethodName;
     currentCode = "";
     declaredVars.clear();
     tempCounter = 0;
@@ -204,7 +205,9 @@ void CodeGenerator::visit(MethodDefNode* n) {
         declaredVars.insert(p.name);
     }
 
+    currentMethodName = n->name;
     n->body->accept(*this);
+    currentMethodName = savedMethodName;
 
     std::string returnTemp = resultVar;
     currentCode += "    RETURN " + returnTemp + "\n";
@@ -742,6 +745,38 @@ void CodeGenerator::visit(PrintNode* n) {
 }
 
 void CodeGenerator::visit(FunctionCallNode* n) {
+    if (n->name == "base") {
+        std::vector<std::string> argVars;
+        for (auto& arg : n->args) {
+            arg->accept(*this);
+            argVars.push_back(resultVar);
+        }
+
+        std::string t = newTemp();
+        if (!currentTypeName.empty() && typeMeta.find(currentTypeName) != typeMeta.end()) {
+            std::string baseType = typeMeta[currentTypeName].parentName;
+            if (baseType != "Object") {
+                emit("PARAM self");
+                for (auto& a : argVars) {
+                    emit("PARAM " + a);
+                }
+                emit(t + " = CALL " + methodFuncName(baseType, currentMethodName));
+                resultVar = t;
+                return;
+            }
+        }
+        // fallback: regular call
+        if (!argVars.empty()) {
+            emit("PARAM " + argVars[0]);
+            for (size_t i = 1; i < argVars.size(); i++) {
+                emit("PARAM " + argVars[i]);
+            }
+        }
+        emit(t + " = CALL " + n->name);
+        resultVar = t;
+        return;
+    }
+
     std::vector<std::string> argVars;
     for (auto& arg : n->args) {
         arg->accept(*this);

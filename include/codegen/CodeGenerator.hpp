@@ -42,6 +42,7 @@ private:
     std::string currentCode;
     std::unordered_set<std::string> declaredVars;
     std::string currentTypeName;
+    std::string currentMethodName;
 
     std::string newTemp();
     std::string newLabel(const std::string& prefix = "L");

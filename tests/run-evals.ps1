@@ -7,9 +7,9 @@ param(
 
 $scriptDir = Split-Path -Parent $MyInvocation.MyCommand.Path
 $rootDir = Resolve-Path "$scriptDir\.."
-$hulkc = Join-Path $rootDir "build\hulk.exe"
+$hulkc = Join-Path $rootDir "hulk.exe"
 if (!(Test-Path -LiteralPath $hulkc)) {
-    $hulkc = Join-Path $rootDir "hulk.exe"
+    $hulkc = Join-Path $rootDir "build\hulk.exe"
 }
 $evalsDir = Join-Path $scriptDir "evals"
 

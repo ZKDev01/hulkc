@@ -456,6 +456,46 @@ void TypeChecker::visit(PrintNode* n) {
 }
 
 void TypeChecker::visit(FunctionCallNode* n) {
+    if (n->name == "base") {
+        if (currentMethodName.empty()) {
+            reportError(n->line, n->column, "'base(...)' solo puede usarse dentro de un metodo");
+            inferredType = {"Object"};
+            return;
+        }
+        TypeInfo* typeInfo = symbols.getTypeRegistry().getType(currentTypeName);
+        if (!typeInfo || typeInfo->parentName.empty()) {
+            reportError(n->line, n->column, "El tipo '" + currentTypeName + "' no tiene tipo padre");
+            inferredType = {"Object"};
+            return;
+        }
+        MethodSignature* method = symbols.getTypeRegistry().findMethod(typeInfo->parentName, currentMethodName);
+        if (!method) {
+            reportError(n->line, n->column,
+                "El metodo '" + currentMethodName + "' no existe en el tipo padre '" + typeInfo->parentName + "'");
+            inferredType = {"Object"};
+            return;
+        }
+        if (n->args.size() != method->paramTypes.size()) {
+            reportError(n->line, n->column,
+                "El metodo '" + currentMethodName + "' en el tipo padre espera " +
+                std::to_string(method->paramTypes.size()) + " argumentos, se dieron " +
+                std::to_string(n->args.size()));
+            inferredType = method->returnType;
+            return;
+        }
+        for (size_t i = 0; i < n->args.size(); i++) {
+            n->args[i]->accept(*this);
+            if (!symbols.getTypeRegistry().isSubtypeOf(inferredType.name, method->paramTypes[i].name)) {
+                reportError(n->line, n->column,
+                    "Argumento " + std::to_string(i + 1) + " de '" + currentMethodName +
+                    "' en tipo padre espera " + method->paramTypes[i].name +
+                    ", se obtuvo " + inferredType.name);
+            }
+        }
+        inferredType = method->returnType;
+        return;
+    }
+
     FunctionSymbol* func = symbols.lookupFunction(n->name);
     if (!func) {
         reportError(n->line, n->column, "Funcion '" + n->name + "' no definida");
@@ -560,7 +600,10 @@ void TypeChecker::visit(MethodDefNode* n) {
         paramTypes.push_back(paramType);
     }
 
+    std::string savedMethodName = currentMethodName;
+    currentMethodName = n->name;
     n->body->accept(*this);
+    currentMethodName = savedMethodName;
     TypeDescriptor bodyType = inferredType;
 
     symbols.exitScope();

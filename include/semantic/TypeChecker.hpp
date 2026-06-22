@@ -19,6 +19,7 @@ private:
     std::vector<std::string> errorMessages;
     TypeDescriptor inferredType;
     std::string currentTypeName;
+    std::string currentMethodName;
     bool inAttrInit = false;
 
     void visit(NumberLiteralNode* n) override;

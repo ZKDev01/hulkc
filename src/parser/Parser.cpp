@@ -175,6 +175,15 @@ std::unique_ptr<ASTNode> Parser::parsePrimary() {
     }
 
     if (match(TokType::KW_BASE)) {
+        if (check(TokType::LPAREN)) {
+            advance();
+            auto args = parseArgList();
+            expect(TokType::RPAREN, "Se esperaba ')' despues de argumentos");
+            auto fcNode = std::make_unique<FunctionCallNode>("base", std::move(args));
+            fcNode->line = tok.line;
+            fcNode->column = tok.column;
+            return fcNode;
+        }
         return std::make_unique<VariableNode>("base");
     }
 

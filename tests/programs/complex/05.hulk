@@ -10,7 +10,7 @@ let total = iters = 10 in while (iters > 0)
       let y = x as B in { print(y.f()); print(y.g()); }
     } else {
       print(x.f());
-    }
+    };
     
     print("");
   }

@@ -64,7 +64,7 @@ Cada fase implementa su propio mecanismo de reporte de errores:
 
 - **Análisis Léxico**: Cuando se encuentra un carácter o secuencia inválida, no se detiene el análisis inmediatamente. En lugar de eso, se genera un token especial `TOKEN_ERROR` que contiene el lexema problemático y la posición (línea y columna). El lexer continúa escaneando el resto de la entrada y puede producir múltiples tokens de error. Finalmente, el programa principal verifica la presencia de tales tokens y, si los hay, reporta todos y detiene la compilación.
 
-- **Análisis Sintáctico**: Ante un token inesperado, se lanza una excepción que incluye la línea y columna del token. La excepción es capturada en el programa principal, se muestra un mensaje y el proceso de compilación termina. No se intenta recuperar múltiples errores sintácticos en esta fase.
+- **Análisis Sintáctico**: Ante un token inesperado, se registra un mensaje de error en un vector interno (`errorMessages`) y se retorna un nodo por defecto para continuar el análisis. No se detiene la compilación ante el primer error, sino que se acumulan todos los errores sintácticos encontrados. Al finalizar el análisis, si hay errores, se reportan todos y la compilación se detiene con código de salida 2.
 
 - **Análisis Semántico**: Se acumulan todos los errores semánticos en un vector sin detenerse ante el primero. Al finalizar el recorrido del AST, si hay errores, se reportan todos y no se procede a la generación de código.
 
@@ -340,7 +340,7 @@ El verificador de tipos recorre el AST después de la inferencia y verifica cada
 
 **Expresiones lógicas** (`&`, `|`): Ambos operandos `Bool`; resultado `Bool`.
 
-**Concatenación de strings** (`@`, `@@`): El operando izquierdo debe ser `String`; el derecho puede ser `String` o `Number` (se convierte automáticamente en tiempo de ejecución). El resultado es `String`.
+**Concatenación de strings** (`@`, `@@`): Ambos operandos deben ser `String`, `Number` o `Boolean` (se convierten automáticamente en tiempo de ejecución). El resultado es `String`.
 
 **Operador unario `!`**: Operando `Bool`, resultado `Bool`.
 

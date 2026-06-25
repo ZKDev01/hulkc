@@ -1,2 +1,3 @@
+// claramente esto debe dar error
 let x = 5; type A { };
 print(x);
